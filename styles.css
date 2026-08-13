@@ -1,0 +1,315 @@
+:root {
+  --bg-1: #0f172a;
+  --bg-2: #111827;
+  --card: rgba(15, 23, 42, 0.88);
+  --panel: rgba(17, 24, 39, 0.8);
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --green: #22c55e;
+  --green-dark: #16a34a;
+  --yellow: #facc15;
+  --yellow-dark: #eab308;
+  --red: #ef4444;
+  --red-dark: #dc2626;
+  --blue: #38bdf8;
+  --shadow: 0 25px 60px rgba(14, 116, 144, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Fredoka", sans-serif;
+  background: radial-gradient(circle at top, #1e293b 0%, var(--bg-1) 30%, var(--bg-2) 100%);
+  color: var(--text);
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(90vw, 760px);
+}
+
+.game-card {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 24px 24px 28px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+}
+
+.score-box {
+  min-width: 108px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: var(--text);
+  border-radius: 16px;
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.score-box span {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.score-box strong {
+  font-size: 1.7rem;
+}
+
+.traffic-light {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 16px auto 22px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  width: fit-content;
+}
+
+.light {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.15), 0 0 18px rgba(255, 255, 255, 0.12);
+}
+
+.light-green {
+  background: var(--green);
+}
+
+.light-yellow {
+  background: var(--yellow);
+}
+
+.light-red {
+  background: var(--red);
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.status-row {
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.question-text {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.3vw, 2rem);
+  line-height: 1.5;
+  min-height: 8rem;
+  display: flex;
+  align-items: center;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.option-btn {
+  border: none;
+  border-radius: 18px;
+  padding: 18px 16px;
+  color: white;
+  font-size: 1.06rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.option-btn:hover {
+  transform: translateY(-2px) scale(1.01);
+  filter: brightness(1.04);
+}
+
+.option-btn:active {
+  transform: translateY(0);
+}
+
+.option-btn[data-option="Hecho"] {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+}
+
+.option-btn[data-option="Opinión"] {
+  background: linear-gradient(135deg, var(--yellow), var(--yellow-dark));
+  color: #1f2937;
+}
+
+.option-btn[data-option="Dudoso"] {
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+}
+
+.option-btn.correct {
+  outline: 3px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.2);
+}
+
+.option-btn.incorrect {
+  outline: 3px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.2);
+}
+
+.option-btn:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.feedback {
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: rgba(15, 118, 110, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.feedback strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.04rem;
+}
+
+.next-btn,
+.restart-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.next-btn:hover,
+.restart-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.final-screen {
+  align-items: center;
+  text-align: center;
+  padding: 16px 0 8px;
+}
+
+.final-screen h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+.final-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 18px;
+  padding: 20px 28px;
+  min-width: 220px;
+}
+
+.final-score span {
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.final-score strong {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+#final-message {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+@media (max-width: 620px) {
+  .game-card {
+    padding: 18px 16px 20px;
+    border-radius: 22px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .brand {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .score-box {
+    width: 100%;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .question-text {
+    min-height: 10rem;
+  }
+}

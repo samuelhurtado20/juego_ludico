@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juego de Semáforo: Literatura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-card">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-badge">Literatura</span>
+            <h1>Semáforo Lúdico</h1>
+          </div>
+          <div class="score-box">
+            <span>Puntaje</span>
+            <strong id="score">0</strong>
+          </div>
+        </header>
+
+        <div class="traffic-light" aria-label="Semáforo de opciones">
+          <span class="light light-green"></span>
+          <span class="light light-yellow"></span>
+          <span class="light light-red"></span>
+        </div>
+
+        <div id="game-screen" class="screen active">
+          <div class="status-row">
+            <span id="progress">Pregunta 1/10</span>
+          </div>
+
+          <p id="question-text" class="question-text"></p>
+
+          <div id="options" class="options" aria-live="polite"></div>
+
+          <div id="feedback" class="feedback hidden" aria-live="assertive"></div>
+
+          <button id="next-btn" class="next-btn hidden" type="button">Siguiente</button>
+        </div>
+
+        <div id="final-screen" class="screen final-screen hidden">
+          <h2>Resultado final</h2>
+          <div class="final-score">
+            <span>Total</span>
+            <strong id="final-score">0</strong>
+          </div>
+          <p id="final-message">¡Buen trabajo!</p>
+          <button id="restart-btn" class="restart-btn" type="button">Jugar otra vez</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
